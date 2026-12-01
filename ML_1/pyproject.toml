@@ -5,7 +5,14 @@ description = "ML_1: DFA simulator of an aquapark ticket machine (backend: stdli
 requires-python = ">=3.10"
 # Dependencies of the FRONTEND only. The graded backend (backend/dfa_aquapark.py)
 # uses nothing but the Python standard library.
-dependencies = []
+dependencies = [
+    "flet>=1.1.4",
+    "flet-desktop==1.1.4",
+    "graphviz>=0.21",
+    "matplotlib>=3.10.9",
+    "networkx>=3.4.2",
+    "openpyxl>=3.1.5",
+]
 
 [dependency-groups]
 # Dependencies of the test suite only.
