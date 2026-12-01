@@ -1,0 +1,21 @@
+[project]
+name = "ml-1-dfa-aquapark"
+version = "0.1.0"
+description = "ML_1: DFA simulator of an aquapark ticket machine (backend: stdlib-only CLI, frontend: desktop app)"
+requires-python = ">=3.10"
+# Dependencies of the FRONTEND only. The graded backend (backend/dfa_aquapark.py)
+# uses nothing but the Python standard library.
+dependencies = []
+
+[dependency-groups]
+# Dependencies of the test suite only.
+dev = [
+    "pytest>=8",
+    "openpyxl>=3.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

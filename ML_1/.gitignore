@@ -1,0 +1,12 @@
+# Local environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated exports (keep the folder itself)
+exports/*
+!exports/.gitkeep
+
+# Excel lock files
+~$*.xlsx
