@@ -4,3 +4,4 @@ Projects from the Mathematical Linguistics course, part of my Bachelor's in Comp
 ## Projects
 
 - [ML_1](ML_1/) – DFA simulator of an aquapark ticket machine
+- [ML_2](ML_2/) – NFA detecting a tripled symbol (letters or digits)
