@@ -31,7 +31,7 @@
 
 % ---------------------------------------------------------------- dane --------
 \newcommand{\autor}{Wiktor Kopczyński}
-\newcommand{\indeks}{\textbf{<INDEKS>}}   % <-- wpisz numer indeksu
+\newcommand{\indeks}{\textbf{268889}}
 
 % ---------------------------------------------------------------- notacja -----
 % Stany zapisujemy tak jak w eksporcie aplikacji: q_N, P1_{rX}, ..., q_z.
@@ -76,9 +76,12 @@
   backgroundcolor=\color{black!3}, keywordstyle={}, commentstyle={}, stringstyle={}
 }
 
-\setlist{itemsep=2pt}
+\setlist{itemsep=0pt,topsep=2pt}
 \setlength{\parskip}{4pt}
 \setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{6pt}
+\captionsetup{skip=4pt}
+\lstset{aboveskip=4pt,belowskip=4pt}
 
 \begin{document}
 
@@ -122,8 +125,8 @@ za wejście do aquaparku. Wymagania (wersja na ocenę bardzo dobrą):
   \item Do urządzenia można wrzucać monety o nominałach 1, 2 i 5, wyłącznie pojedynczo.
   \item Ceny wejścia: pływalnia 1\,h -- 9, pływalnia z saunami 1\,h -- 12;
         z rabatem za 2\,h: pływalnia -- 15, pływalnia z saunami -- 20.
-  \item Automat wydaje bilet i resztę, po czym kończy działanie.
-  \item Klient może zażądać zwrotu wszystkich wrzuconych monet na każdym etapie zakupu.
+  \item Automat wydaje bilet i resztę, po czym kończy działanie. Klient może zażądać
+        zwrotu wszystkich wrzuconych monet na każdym etapie zakupu.
   \item Algorytm działa zgodnie z funkcją przejścia korzystającą z jawnie zdefiniowanej
         w programie tablicy przejść z zapisanymi stanami następnymi.
   \item Wydanie biletu następuje na podstawie stanu końcowego przewidzianego w tablicy
@@ -137,19 +140,16 @@ za wejście do aquaparku. Wymagania (wersja na ocenę bardzo dobrą):
 
 \subsection{Warunki początkowe}
 \begin{itemize}
-  \item Automat rozpoczyna pracę w stanie $\q{0}$ (,,czekam na klienta''), w którym
-        suma wrzuconych monet wynosi 0.
+  \item Automat rozpoczyna pracę w stanie $\q{0}$ (,,czekam na klienta''), suma wynosi 0.
   \item Symbole wejściowe analizowane są pojedynczo, od lewej do prawej.
-  \item Analiza stanu końcowego następuje po przeczytaniu ostatniego symbolu albo
-        w chwili wejścia w stan akceptujący -- wtedy automat kończy działanie.
+  \item Automat kończy działanie po przeczytaniu ostatniego symbolu albo po wejściu w stan akceptujący.
 \end{itemize}
 
 \subsection{Założenia}
 \begin{enumerate}
   \item Stany $\q{0},\dots,\q{24}$ opisują sumę wrzuconych monet: atrybutem stanu
-        $\q{N}$ jest suma $N$. Zgodnie z uwagą z wykładu automat \emph{nie sumuje}
-        monet -- indeks stanu i suma pokrywają się, bo tak zaprojektowano tablicę
-        przejść, a program jedynie odczytuje atrybut stanu.
+        $\q{N}$ jest suma $N$. Automat \emph{nie sumuje} monet -- program jedynie
+        odczytuje atrybut stanu.
   \item Każda moneta i każdy wybór jest jednym symbolem wejściowym. Symbole
         $\sym{p}, \sym{s}, \sym{p2}, \sym{s2}$ oznaczają wybór biletu, a $\sym{z}$ --
         żądanie zwrotu monet (tab.~\ref{tab:alfabet}).
@@ -163,26 +163,21 @@ za wejście do aquaparku. Wymagania (wersja na ocenę bardzo dobrą):
         o nazwie \texttt{<bilet>\_r<reszta>}, np. $\st{S1}{2}$ oznacza bilet na
         pływalnię z saunami na 1\,h i resztę 2. Reszta jest niepowtarzalnym
         atrybutem stanu -- program jej nie oblicza.
-  \item Istnieje jeden stan zwrotu $\qz$, niezależny od zwracanej kwoty (założenie
-        prowadzącego). Zwracana kwota jest równa sumie stanu, z którego nastąpiło
+  \item Istnieje jeden stan zwrotu $\qz$, niezależny od zwracanej kwoty. Zwracana kwota jest równa sumie stanu, z którego nastąpiło
         przejście do $\qz$. W stanie $\q{0}$ symbol $\sym{z}$ niczego nie zmienia.
-  \item Stany akceptujące (bilety i $\qz$) kończą działanie automatu. Aby $\delta$
-        była funkcją całkowitą, każdy symbol w stanie akceptującym jest pętlą.
+  \item Stany akceptujące (bilety i $\qz$) kończą działanie automatu.
 \end{enumerate}
 
 \begin{table}[H]
   \centering
   \caption{Alfabet wejściowy $\Sigma$}\label{tab:alfabet}
-  \begin{tabular}{cll}
+  \small
+  \begin{tabular}{lcccccc}
     \toprule
-    Symbol & Znaczenie & Wartość / cena \\
+    Symbol & $\sym{1}$, $\sym{2}$, $\sym{5}$ & $\sym{p}$ & $\sym{s}$ & $\sym{p2}$ & $\sym{s2}$ & $\sym{z}$ \\
     \midrule
-    $\sym{1}$, $\sym{2}$, $\sym{5}$ & wrzucenie monety & 1, 2, 5 \\
-    $\sym{p}$  & bilet: pływalnia 1\,h                & 9 \\
-    $\sym{s}$  & bilet: pływalnia z saunami 1\,h      & 12 \\
-    $\sym{p2}$ & bilet: pływalnia 2\,h                & 15 \\
-    $\sym{s2}$ & bilet: pływalnia z saunami 2\,h      & 20 \\
-    $\sym{z}$  & zwrot wszystkich wrzuconych monet    & -- \\
+    Znaczenie & moneta & pływalnia 1\,h & z saunami 1\,h & pływalnia 2\,h & z saunami 2\,h & zwrot monet \\
+    Wartość / cena & 1, 2, 5 & 9 & 12 & 15 & 20 & -- \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -214,9 +209,8 @@ za wejście do aquaparku. Wymagania (wersja na ocenę bardzo dobrą):
 
 \subsection{Stany i ich atrybuty}
 
-Tabela~\ref{tab:grupy} zestawia grupy stanów. Atrybuty (suma, bilet, reszta) są
-zapisane w programie razem z tablicą przejść i to z nich program odczytuje wartości
-wyświetlane na ekranie.
+Atrybuty stanów (suma, bilet, reszta) są zapisane w programie razem z tablicą przejść
+(tab.~\ref{tab:grupy}).
 
 \begin{table}[H]
   \centering
@@ -253,8 +247,7 @@ Zasady konstrukcji tablicy:
   \item $\delta(\q{N}, \sym{z}) = \qz$ dla $N > 0$ oraz $\delta(\q{0}, \sym{z}) = \q{0}$,
   \item $\delta(a, x) = a$ dla każdego $a \in A$ i $x \in \Sigma$.
 \end{itemize}
-Powyższe reguły opisują jedynie, \emph{jak} tablica została zaprojektowana --
-program nie liczy niczego według tych wzorów, tylko odczytuje gotowe komórki.
+Reguły opisują jedynie, \emph{jak} zaprojektowano tablicę -- program tylko odczytuje gotowe komórki.
 
 \clearpage
 \newgeometry{left=1cm,right=1cm,top=1.8cm,bottom=1.8cm}
@@ -262,23 +255,12 @@ program nie liczy niczego według tych wzorów, tylko odczytuje gotowe komórki.
 \clearpage
 \restoregeometry
 
-\subsection{Diagram przejść}
-
-Pełny diagram 70 stanów jest nieczytelny w skali strony, dlatego na
-rys.~\ref{fig:przeglad} pokazano widok przeglądowy: stany sumy z przejściami dla
-monet oraz pogrupowane stany końcowe. Krawędzie wyboru biletu reprezentują całą
-rodzinę przejść $\q{N} \rightarrow \mathrm{B}_{r(N-c_b)}$, a pętle pominięto.
-Stany akceptujące oznaczono podwójnym okręgiem. Pełny diagram znajduje się
-w załączniku~\ref{app:pelny}.
-
-\wykres{graf_przegladowy_czysty.pdf}{\linewidth}{Diagram przejść -- widok przeglądowy}{fig:przeglad}
-
 % =============================================================================
 \section{Implementacja}
 
 Program napisano w języku Python~3 w jednym pliku \texttt{dfa\_aquapark.py},
-z użyciem wyłącznie biblioteki standardowej, tak aby uruchamiał się na
-\texttt{onecompiler.com}. Struktura programu:
+z użyciem wyłącznie biblioteki standardowej. Program czyta symbole ze standardowego
+wejścia, np.: \texttt{echo "5 5 2 s" | python dfa\_aquapark.py}. Struktura programu:
 
 \begin{enumerate}
   \item \textbf{\texttt{SIGMA}, \texttt{START\_STATE}, \texttt{ACCEPTING\_STATES}} --
@@ -297,10 +279,9 @@ z użyciem wyłącznie biblioteki standardowej, tak aby uruchamiał się na
 
 Fragment tablicy przejść (pełna tablica w kodzie źródłowym):
 
-\begin{lstlisting}[style=py]
+\begin{lstlisting}[style=py,basicstyle=\ttfamily\scriptsize]
 TRANSITIONS = {
     "q0":  {"1": "q1",  "2": "q2",  "5": "q5",  "p": "q0",     "s": "q0",    "p2": "q0",    "s2": "q0",    "z": "q0"},
-    "q12": {"1": "q13", "2": "q14", "5": "q17", "p": "P1_r3",  "s": "S1_r0", "p2": "q12",   "s2": "q12",   "z": "qz"},
     "q20": {"1": "q20", "2": "q20", "5": "q20", "p": "P1_r11", "s": "S1_r8", "p2": "P2_r5", "s2": "S2_r0", "z": "qz"},
     # ... pozostałe stany ...
 }
@@ -327,41 +308,11 @@ def delta(state, symbol):
         zwrotu ze stanu poprzedniego) oraz ścieżkę stanów.
 \end{enumerate}
 
-\subsection{Uruchomienie}
-Na \texttt{onecompiler.com} wejście podaje się z góry w polu \texttt{STDIN}:
-symbole oddzielone spacjami lub znakami nowej linii, np. \texttt{5 5 2 s}.
-Lokalnie: \texttt{echo "5 5 2 s" | python dfa\_aquapark.py}.
-
 % =============================================================================
 \section{Weryfikacja}
 
 Poprawność automatu sprawdzono, podając ciągi symboli nad alfabetem $\Sigma$
-i śledząc ścieżkę stanów. Dla każdego przypadku podano wejście, ścieżkę,
-diagram przebytej ścieżki oraz wydruk programu.
-
-% -----------------------------------------------------------------------------
-\subsection{Dokładna kwota}
-Wejście: \texttt{5 5 2 s}
-\[
-  \q{0} \tr{5} \q{5} \tr{5} \q{10} \tr{2} \q{12} \tr{s} \st{S1}{0}
-\]
-Po przeczytaniu ostatniego symbolu DFA jest w stanie akceptującym
-$\st{S1}{0} \in A$ -- ciąg jest akceptowany. Wydano bilet na pływalnię z saunami
-1\,h bez reszty.
-
-\wykres{scenariusz_dokladna_kwota_sciezka.pdf}{0.85\linewidth}{Ścieżka dla wejścia \texttt{5 5 2 s}}{fig:sc1}
-
-\begin{lstlisting}[style=konsola]
-Start: stan q0, suma: 0
-  1. wejście 5       q0 -> q5     | aktualnie: stan q5, suma: 5
-  2. wejście 5       q5 -> q10    | aktualnie: stan q10, suma: 10
-  3. wejście 2      q10 -> q12    | aktualnie: stan q12, suma: 12
-  4. wejście s      q12 -> S1_r0  | aktualnie: stan S1_r0 (końcowy), bilet: Pływalnia z saunami 1h (12), reszta: 0
-Osiągnięto stan końcowy - automat kończy działanie.
-Stan końcowy DFA: S1_r0
-Wynik: wydano bilet: Pływalnia z saunami 1h (12), reszta: 0
-Ścieżka stanów: q0 -> q5 -> q10 -> q12 -> S1_r0
-\end{lstlisting}
+i śledząc ścieżkę stanów. Poniżej omówiono dwa przypadki, pozostałe -- w tabeli~\ref{tab:testy}.
 
 % -----------------------------------------------------------------------------
 \subsection{Wydanie reszty}
@@ -369,18 +320,15 @@ Wejście: \texttt{5 5 1 p}
 \[
   \q{0} \tr{5} \q{5} \tr{5} \q{10} \tr{1} \q{11} \tr{p} \st{P1}{2}
 \]
-Stan $\st{P1}{2} \in A$ -- ciąg akceptowany. Reszta 2 jest atrybutem stanu
-$\st{P1}{2}$, a nie wynikiem obliczenia.
+Stan $\st{P1}{2} \in A$ -- ciąg akceptowany, reszta 2 jest atrybutem stanu.
 
-\wykres{scenariusz_reszta_sciezka.pdf}{0.85\linewidth}{Ścieżka dla wejścia \texttt{5 5 1 p}}{fig:sc2}
+\wykres{scenariusz_reszta_sciezka.pdf}{0.45\linewidth}{Ścieżka dla wejścia \texttt{5 5 1 p}}{fig:sc2}
 
 \begin{lstlisting}[style=konsola]
-Start: stan q0, suma: 0
   1. wejście 5       q0 -> q5     | aktualnie: stan q5, suma: 5
   2. wejście 5       q5 -> q10    | aktualnie: stan q10, suma: 10
   3. wejście 1      q10 -> q11    | aktualnie: stan q11, suma: 11
   4. wejście p      q11 -> P1_r2  | aktualnie: stan P1_r2 (końcowy), bilet: Pływalnia 1h (9), reszta: 2
-Osiągnięto stan końcowy - automat kończy działanie.
 Stan końcowy DFA: P1_r2
 Wynik: wydano bilet: Pływalnia 1h (9), reszta: 2
 Ścieżka stanów: q0 -> q5 -> q10 -> q11 -> P1_r2
@@ -395,142 +343,15 @@ Wejście: \texttt{5 2 z}
 Stan $\qz \in A$ -- ciąg akceptowany. Kwota zwrotu (7) to suma stanu $\q{7}$,
 z którego nastąpiło przejście do $\qz$.
 
-\wykres{scenariusz_zwrot_sciezka.pdf}{0.7\linewidth}{Ścieżka dla wejścia \texttt{5 2 z}}{fig:sc3}
+\wykres{scenariusz_zwrot_sciezka.pdf}{0.38\linewidth}{Ścieżka dla wejścia \texttt{5 2 z}}{fig:sc3}
 
 \begin{lstlisting}[style=konsola]
-Start: stan q0, suma: 0
   1. wejście 5       q0 -> q5     | aktualnie: stan q5, suma: 5
   2. wejście 2       q5 -> q7     | aktualnie: stan q7, suma: 7
   3. wejście z       q7 -> qz     | aktualnie: stan qz (końcowy), zwrot monet
-Osiągnięto stan końcowy - automat kończy działanie.
 Stan końcowy DFA: qz
 Wynik: zwrot wszystkich monet: 7
 Ścieżka stanów: q0 -> q5 -> q7 -> qz
-\end{lstlisting}
-
-% -----------------------------------------------------------------------------
-\subsection{Blokada wpłat od sumy 20}
-Wejście: \texttt{5 5 5 5 5 1 s2}
-\[
-  \q{0} \tr{5} \q{5} \tr{5} \q{10} \tr{5} \q{15} \tr{5} \q{20}
-  \tr{5} \q{20} \tr{1} \q{20} \tr{s2} \st{S2}{0}
-\]
-W stanie $\q{20}$ monety są pętlami -- piąta piątka i jedynka zostały odrzucone.
-Stan $\st{S2}{0} \in A$ -- ciąg akceptowany.
-
-\wykres{scenariusz_blokada_wplat_sciezka.pdf}{0.9\linewidth}{Ścieżka dla wejścia \texttt{5 5 5 5 5 1 s2}}{fig:sc4}
-
-\begin{lstlisting}[style=konsola]
-Start: stan q0, suma: 0
-  1. wejście 5       q0 -> q5     | aktualnie: stan q5, suma: 5
-  2. wejście 5       q5 -> q10    | aktualnie: stan q10, suma: 10
-  3. wejście 5      q10 -> q15    | aktualnie: stan q15, suma: 15
-  4. wejście 5      q15 -> q20    | aktualnie: stan q20, suma: 20
-  5. wejście 5      q20 -> q20    | aktualnie: stan q20, suma: 20  [ignorowane: moneta odrzucona (suma >= 20, automat nie przyjmuje monet)]
-  6. wejście 1      q20 -> q20    | aktualnie: stan q20, suma: 20  [ignorowane: moneta odrzucona (suma >= 20, automat nie przyjmuje monet)]
-  7. wejście s2     q20 -> S2_r0  | aktualnie: stan S2_r0 (końcowy), bilet: Pływalnia z saunami 2h (20), reszta: 0
-Osiągnięto stan końcowy - automat kończy działanie.
-Stan końcowy DFA: S2_r0
-Wynik: wydano bilet: Pływalnia z saunami 2h (20), reszta: 0
-Ścieżka stanów: q0 -> q5 -> q10 -> q15 -> q20 -> q20 -> q20 -> S2_r0
-\end{lstlisting}
-
-% -----------------------------------------------------------------------------
-\subsection{Wybór zbyt drogiego biletu}
-Wejście: \texttt{5 2 2 s 5 s}
-\[
-  \q{0} \tr{5} \q{5} \tr{2} \q{7} \tr{2} \q{9} \tr{s} \q{9} \tr{5} \q{14} \tr{s} \st{S1}{2}
-\]
-Przy sumie 9 wybór biletu $\sym{s}$ (12) jest pętlą i zostaje zignorowany. Po dorzuceniu
-monety 5 ten sam wybór prowadzi do $\st{S1}{2} \in A$ -- ciąg akceptowany, reszta 2.
-
-\wykres{scenariusz_bilet_za_drogi_sciezka.pdf}{0.9\linewidth}{Ścieżka dla wejścia \texttt{5 2 2 s 5 s}}{fig:sc5}
-
-\begin{lstlisting}[style=konsola]
-Start: stan q0, suma: 0
-  1. wejście 5       q0 -> q5     | aktualnie: stan q5, suma: 5
-  2. wejście 2       q5 -> q7     | aktualnie: stan q7, suma: 7
-  3. wejście 2       q7 -> q9     | aktualnie: stan q9, suma: 9
-  4. wejście s       q9 -> q9     | aktualnie: stan q9, suma: 9  [ignorowane: bilet za drogi - wybór zignorowany]
-  5. wejście 5       q9 -> q14    | aktualnie: stan q14, suma: 14
-  6. wejście s      q14 -> S1_r2  | aktualnie: stan S1_r2 (końcowy), bilet: Pływalnia z saunami 1h (12), reszta: 2
-Osiągnięto stan końcowy - automat kończy działanie.
-Stan końcowy DFA: S1_r2
-Wynik: wydano bilet: Pływalnia z saunami 1h (12), reszta: 2
-Ścieżka stanów: q0 -> q5 -> q7 -> q9 -> q9 -> q14 -> S1_r2
-\end{lstlisting}
-
-% -----------------------------------------------------------------------------
-\subsection{Maksymalna suma i największa reszta}
-Wejście: \texttt{5 5 5 2 2 5 p}
-\[
-  \q{0} \tr{5} \q{5} \tr{5} \q{10} \tr{5} \q{15} \tr{2} \q{17} \tr{2} \q{19}
-  \tr{5} \q{24} \tr{p} \st{P1}{15}
-\]
-Najwyższa osiągalna suma 24 i najtańszy bilet dają największą resztę w automacie.
-Stan $\st{P1}{15} \in A$ -- ciąg akceptowany.
-
-\wykres{scenariusz_maksimum_sciezka.pdf}{0.9\linewidth}{Ścieżka dla wejścia \texttt{5 5 5 2 2 5 p}}{fig:sc6}
-
-\begin{lstlisting}[style=konsola]
-Start: stan q0, suma: 0
-  1. wejście 5       q0 -> q5     | aktualnie: stan q5, suma: 5
-  2. wejście 5       q5 -> q10    | aktualnie: stan q10, suma: 10
-  3. wejście 5      q10 -> q15    | aktualnie: stan q15, suma: 15
-  4. wejście 2      q15 -> q17    | aktualnie: stan q17, suma: 17
-  5. wejście 2      q17 -> q19    | aktualnie: stan q19, suma: 19
-  6. wejście 5      q19 -> q24    | aktualnie: stan q24, suma: 24
-  7. wejście p      q24 -> P1_r15 | aktualnie: stan P1_r15 (końcowy), bilet: Pływalnia 1h (9), reszta: 15
-Osiągnięto stan końcowy - automat kończy działanie.
-Stan końcowy DFA: P1_r15
-Wynik: wydano bilet: Pływalnia 1h (9), reszta: 15
-Ścieżka stanów: q0 -> q5 -> q10 -> q15 -> q17 -> q19 -> q24 -> P1_r15
-\end{lstlisting}
-
-% -----------------------------------------------------------------------------
-\subsection{Zwrot w stanie początkowym i symbol spoza alfabetu}
-Wejście: \texttt{z x 2 z}
-\[
-  \q{0} \tr{z} \q{0} \tr{2} \q{2} \tr{z} \qz
-\]
-W $\q{0}$ nie ma czego zwracać, więc $\delta(\q{0}, \sym{z}) = \q{0}$. Symbol
-\texttt{x} nie należy do $\Sigma$, więc program go pomija bez zmiany stanu.
-Stan $\qz \in A$ -- ciąg akceptowany, zwrot 2.
-
-\wykres{scenariusz_zwrot_w_q0_sciezka.pdf}{0.7\linewidth}{Ścieżka dla wejścia \texttt{z x 2 z}}{fig:sc7}
-
-\begin{lstlisting}[style=konsola]
-Start: stan q0, suma: 0
-  1. wejście z       q0 -> q0     | aktualnie: stan q0, suma: 0  [ignorowane: brak monet do zwrotu]
-  ? 'x' nie należy do alfabetu 1 2 5 p s p2 s2 z - pominięto
-  2. wejście 2       q0 -> q2     | aktualnie: stan q2, suma: 2
-  3. wejście z       q2 -> qz     | aktualnie: stan qz (końcowy), zwrot monet
-Osiągnięto stan końcowy - automat kończy działanie.
-Stan końcowy DFA: qz
-Wynik: zwrot wszystkich monet: 2
-Ścieżka stanów: q0 -> q0 -> q2 -> qz
-\end{lstlisting}
-
-% -----------------------------------------------------------------------------
-\subsection{Ciąg nieakceptowany}
-Wejście: \texttt{5 2 p}
-\[
-  \q{0} \tr{5} \q{5} \tr{2} \q{7} \tr{p} \q{7}
-\]
-Po przeczytaniu ostatniego symbolu DFA jest w stanie $\q{7} \notin A$ -- ciąg
-\emph{nie} jest akceptowany. Suma 7 nie wystarcza na żaden bilet, a klient nie
-zażądał zwrotu, więc transakcja nie została zakończona.
-
-\wykres{scenariusz_nieakceptowany_sciezka.pdf}{0.6\linewidth}{Ścieżka dla wejścia \texttt{5 2 p}}{fig:sc8}
-
-\begin{lstlisting}[style=konsola]
-Start: stan q0, suma: 0
-  1. wejście 5       q0 -> q5     | aktualnie: stan q5, suma: 5
-  2. wejście 2       q5 -> q7     | aktualnie: stan q7, suma: 7
-  3. wejście p       q7 -> q7     | aktualnie: stan q7, suma: 7  [ignorowane: bilet za drogi - wybór zignorowany]
-Stan końcowy DFA: q7
-Wynik: automat nie zakończył transakcji (nie wybrano biletu); w automacie pozostaje suma 7
-Ścieżka stanów: q0 -> q5 -> q7 -> q7
 \end{lstlisting}
 
 % -----------------------------------------------------------------------------
@@ -539,6 +360,7 @@ Wynik: automat nie zakończył transakcji (nie wybrano biletu); w automacie pozo
 \begin{table}[H]
   \centering
   \caption{Zestawienie przypadków testowych}\label{tab:testy}
+  \small
   \begin{tabular}{llcl}
     \toprule
     Przypadek & Wejście & Stan końcowy & Wynik \\
@@ -555,35 +377,13 @@ Wynik: automat nie zakończył transakcji (nie wybrano biletu); w automacie pozo
   \end{tabular}
 \end{table}
 
-Wszystkie przypadki dały wyniki zgodne z założeniami. Dodatkowo zgodność tablicy
-przejść w programie z zaprojektowaną tablicą~\ref{tab:delta} sprawdzono
-automatycznie, komórka po komórce, testami jednostkowymi.
-
-% =============================================================================
-\section{Wnioski}
-
-\begin{itemize}
-  \item Automat biletowy da się w całości opisać deterministycznym automatem
-        skończonym o 70 stanach: cała logika (sumowanie, blokada wpłat, wydawanie
-        biletów i reszty, zwrot) jest zawarta w tablicy przejść, a program
-        sprowadza się do odczytywania jej komórek.
-  \item Zapisanie sumy i reszty jako atrybutów stanów spełnia wymóg niepowtarzalnego
-        atrybutu stanu i sprawia, że program nie wykonuje żadnej arytmetyki.
-  \item Ceną takiego podejścia jest liczba stanów: każda kombinacja
-        \emph{bilet $\times$ reszta} wymaga osobnego stanu końcowego (44 stany), co
-        jest typowe dla DFA -- skończona pamięć automatu jest zakodowana wyłącznie
-        w zbiorze stanów.
-  \item Wspólny stan zwrotu $\qz$ (założenie prowadzącego) wymaga odczytania kwoty
-        zwrotu ze stanu poprzedniego na ścieżce; alternatywą byłyby osobne stany
-        zwrotu dla każdej kwoty.
-\end{itemize}
+Wykonano również dodatkowe testy, których nie uwzględniono w raporcie; wszystkie wyniki są zgodne z założeniami.
 
 % =============================================================================
 \appendix
 
-\section{Pełny diagram przejść}\label{app:pelny}
-
 \begin{landscape}
+\section{Pełny diagram przejść}\label{app:pelny}
 \wykres{graf_pelny_czysty.pdf}{\linewidth}{Pełny diagram przejść (70 stanów)}{fig:pelny}
 \end{landscape}
 
@@ -595,8 +395,10 @@ i pozwala symulować automat krok po kroku, oglądać tablicę przejść z podś
 stanem bieżącym oraz eksportować diagramy. Aplikacja nie jest częścią ocenianego
 programu.
 
-\wykres{zrzut_ekranu_aplikacji.png}{\linewidth}{Aplikacja wizualna -- symulacja krok po kroku}{fig:app}
+\textbf{Aplikacja wizualna została wygenerowana za pomocą AI.} Za pomocą tej aplikacji
+wygenerowano również wizualizacje zamieszczone w raporcie: pełny diagram przejść
+(rys.~\ref{fig:pelny}) oraz diagramy ścieżek dla wejść (rys.~\ref{fig:sc2} i~\ref{fig:sc3}).
 
-\wykres{graf_lokalny.pdf}{0.75\linewidth}{Widok lokalny -- przejścia ze stanu bieżącego}{fig:lokalny}
+\wykres{zrzut_ekranu_aplikacji.png}{\linewidth}{Aplikacja wizualna -- symulacja krok po kroku}{fig:app}
 
 \end{document}
