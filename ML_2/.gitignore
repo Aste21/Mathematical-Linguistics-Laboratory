@@ -1,0 +1,15 @@
+# Local environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated exports (keep the folder itself)
+exports/*
+!exports/.gitkeep
+
+# Excel lock files
+~$*.xlsx
+
+# Assignment PDF (kept locally only)
+lm-lab-2.pdf
